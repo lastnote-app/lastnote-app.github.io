@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lastnote — A quiet archive</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <meta name="description" content="A private archive for books, films, and shows — and the feeling they left behind." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #F7F4EE;
+      --ink:      #1A1714;
+      --muted:    #7A7168;
+      --faint:    #B8B0A4;
+      --border:   #E2DBD0;
+      --gold:     #B8923A;
+      --gold-lt:  #D4AF6A;
+      --surface:  #EDE8DF;
+      --dark:     #141210;
+      --dark2:    #1E1B17;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      background: rgba(247,244,238,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    nav.scrolled { border-color: var(--border); }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 32px; }
+
+    .nav-link {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--ink); }
+
+    .nav-cta {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--bg);
+      background: var(--ink);
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: #3A3530; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      padding-top: 80px;
+    }
+
+    .hero-left {
+      padding: 80px 56px 80px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .hero-brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(26,23,20,0.12);
+    }
+
+    .hero-brand-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: 26px;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(44px, 5.5vw, 76px);
+      line-height: 1.04;
+      letter-spacing: -1px;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 420px;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: #3A3530; transform: translateY(-1px); }
+
+    .btn-ghost {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+    }
+
+    .hero-right {
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating grain texture */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Ambient glow */
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,146,58,0.12) 0%, transparent 70%);
+      top: 20%;
+      right: 10%;
+      pointer-events: none;
+    }
+
+    /* ── Live entry card ── */
+    .live-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 8px 40px rgba(26,23,20,0.10), 0 1px 4px rgba(26,23,20,0.06);
+      position: relative;
+      z-index: 1;
+      transform: rotate(-1deg);
+      transition: transform 0.4s ease;
+    }
+
+    .live-card:hover { transform: rotate(0deg); }
+
+    .card-type {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-type::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .card-body {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .card-cover {
+      width: 68px;
+      height: 96px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #2C1810 0%, #5C3A22 50%, #3D2415 100%);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 2px 3px 12px rgba(0,0,0,0.25);
+    }
+
+    /* Book cover illustration */
+    .card-cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 40%),
+        linear-gradient(135deg, #1A3A2A 0%, #2D5A3D 40%, #1A3A2A 100%);
+    }
+
+    .card-cover::after {
+      content: 'DUNE';
+      position: absolute;
+      bottom: 8px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 7px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* Desert silhouette */
+    .cover-art {
+      position: absolute;
+      bottom: 22px;
+      left: 0; right: 0;
+      height: 40px;
+      background: rgba(184,146,58,0.3);
+      clip-path: polygon(0% 100%, 15% 40%, 30% 65%, 45% 20%, 60% 55%, 75% 35%, 90% 60%, 100% 30%, 100% 100%);
+    }
+
+    .card-meta { flex: 1; }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .card-date {
+      font-size: 11px;
+      color: var(--faint);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin-bottom: 14px;
+    }
+
+    .card-reflection-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 8px;
+    }
+
+    .card-reflection {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 48px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 1.5px;
+      height: 14px;
+      background: var(--gold);
+      margin-left: 1px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .card-moods {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .card-moods.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mood-tag {
+      font-size: 11px;
+      color: var(--gold);
+      border: 1px solid rgba(184,146,58,0.3);
+      border-radius: 100px;
+      padding: 3px 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+    }
+
+    .card-fav {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      color: var(--gold);
+      font-size: 16px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .card-fav.visible { opacity: 1; }
+
+    /* Second card peeking behind */
+    .live-card-behind {
+      position: absolute;
+      width: 360px;
+      height: 180px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transform: rotate(2.5deg) translateY(20px);
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    /* ── Scroll indicator ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--faint);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-6px); }
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, var(--faint), transparent);
+    }
+
+    /* ── Section base ── */
+    section { position: relative; }
+
+    /* ── Pull quote ── */
+    .pull-quote {
+      padding: 100px 80px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .pq-label {
+      grid-row: 1 / 3;
+      align-self: center;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .pq-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(28px, 3.5vw, 46px);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .pq-text em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .pq-body {
+      grid-column: 2;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-top: 28px;
+    }
+
+    /* ── Dark band ── */
+    .dark-band {
+      background: var(--dark);
+      padding: 100px 80px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Ambient circles */
+    .dark-band::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,146,58,0.07) 0%, transparent 70%);
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .dark-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .dark-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 52px;
+    }
+
+    /* Timeline layout with watch */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .timeline-watch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 8px;
+      position: sticky;
+      top: 120px;
+    }
+
+    .timeline-watch img {
+      width: 140px;
+      opacity: 0.55;
+      filter: sepia(20%) brightness(1.1);
+      transform-origin: top center;
+      animation: pendulum 4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+
+    @keyframes pendulum {
+      0%, 100% { transform: rotate(-7deg); }
+      50%       { transform: rotate(7deg); }
+    }
+
+    /* Timeline visual */
+    .timeline-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tl-year {
+      display: grid;
+      grid-template-columns: 80px 1px 1fr;
+      gap: 0 28px;
+      align-items: start;
+    }
+
+    .tl-year-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.3);
+      text-align: right;
+      padding-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .tl-spine {
+      width: 1px;
+      background: rgba(255,255,255,0.1);
+      position: relative;
+      min-height: 100px;
+    }
+
+    .tl-spine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(184,146,58,0.5);
+    }
+
+    .tl-entries {
+      padding: 0 0 40px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tl-entry {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      opacity: 0;
+      transform: translateX(12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .tl-entry.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .tl-cover {
+      width: 36px;
+      height: 50px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .tl-cover.book { background: linear-gradient(135deg, #3D2415, #6B4226); }
+    .tl-cover.film { background: linear-gradient(135deg, #152233, #234066); }
+    .tl-cover.show { background: linear-gradient(135deg, #1A2E1A, #2D5A2D); }
+
+    .tl-info { flex: 1; }
+
+    .tl-type {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .tl-type.book { color: #C4845A; }
+    .tl-type.film { color: #5A8AB5; }
+    .tl-type.show { color: #5AAF6E; }
+
+    .tl-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .tl-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.4;
+    }
+
+    .dark-cta-row {
+      margin-top: 56px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .dark-headline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(28px, 3vw, 40px);
+      color: rgba(255,255,255,0.9);
+      line-height: 1.2;
+      flex: 1;
+    }
+
+    .dark-headline em { font-style: italic; color: var(--gold-lt); }
+
+    /* ── Features strip ── */
+    .features-strip {
+      padding: 100px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .features-header {
+      margin-bottom: 64px;
+    }
+
+    .features-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .features-title em { font-style: italic; color: var(--gold); }
+
+    .features-desc {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .feature-cell {
+      background: var(--bg);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background 0.2s;
+    }
+
+    .feature-cell:hover { background: var(--surface); }
+
+    .feature-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: -8px;
+    }
+
+    .feature-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .feature-desc {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── CTA final ── */
+    .final-cta {
+      padding: 120px 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--border));
+    }
+
+    .final-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: 1.06;
+      color: var(--ink);
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .final-title em { font-style: italic; color: var(--gold); }
+
+    .final-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 48px;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 14px 26px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .store-badge:hover { background: #3A3530; transform: translateY(-2px); }
+
+    .badge-text { text-align: left; line-height: 1.2; }
+    .badge-text-top { display: block; font-size: 10px; opacity: 0.6; letter-spacing: 0.5px; }
+    .badge-text-main { display: block; font-size: 17px; font-weight: 500; }
+
+    /* ── Footer ── */
+    footer {
+      padding: 28px 80px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: var(--faint);
+    }
+
+    .footer-links { display: flex; gap: 24px; }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--faint);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ── Reveal animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 80px 28px 48px; }
+      .hero-right { height: 480px; padding: 40px 32px; border-left: none; border-top: 1px solid var(--border); }
+      .pull-quote { grid-template-columns: 1fr; padding: 64px 28px; gap: 24px; }
+      .pq-label { grid-row: auto; }
+      .pq-body { grid-column: 1; margin-top: 0; }
+      .dark-band { padding: 64px 28px; }
+      .dark-cta-row { flex-direction: column; align-items: flex-start; }
+      .timeline-layout { grid-template-columns: 1fr; }
+      .timeline-watch { display: flex; position: static; padding-top: 0; margin-bottom: 32px; }
+      .timeline-watch img { width: 90px; animation: pendulum 4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .features-strip { padding: 64px 28px; }
+      .features-header { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .final-cta { padding: 80px 28px; }
+      footer { padding: 24px 28px; flex-direction: column; align-items: flex-start; }
+      nav { padding: 18px 24px; }
+      .nav-right { gap: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      /* Nav — hide secondary links, keep logo + download only */
+      .nav-link { display: none; }
+      .nav-right { gap: 12px; }
+
+      /* Hero */
+      .hero-left { padding: 72px 20px 40px; }
+      .hero-brand-name { font-size: 22px; }
+      .hero-brand-icon { width: 42px; height: 42px; }
+      .hero-right { height: 420px; padding: 32px 20px; }
+      .live-card { max-width: 100%; padding: 20px; }
+      .live-card-behind { width: 100%; max-width: calc(100% - 40px); }
+
+      /* Pull quote — reset label to normal flow in single column */
+      .pq-label { grid-row: auto; }
+      .pull-quote { padding: 48px 20px; gap: 16px; }
+      .pq-text { font-size: clamp(24px, 7vw, 32px); }
+      .pq-body { font-size: 17px; }
+
+      /* Dark band */
+      .dark-band { padding: 48px 20px; }
+
+      /* Features */
+      .features-strip { padding: 48px 20px; }
+      .feature-cell { padding: 28px 20px; }
+
+      /* Final CTA */
+      .final-cta { padding: 64px 20px; }
+
+      /* Footer */
+      footer { padding: 20px; }
+
+      /* Nav on mobile */
+      nav { padding: 16px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav id="nav">
+    <a href="./" class="nav-logo"><img src="assets/icon.png" alt="Lastnote icon" /> Lastnote</a>
+    <div class="nav-right">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="mailto:lastnote.support@gmail.com" class="nav-link">Contact</a>
+      <a href="#" class="nav-cta">Download</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-brand">
+        <div class="hero-brand-icon">
+          <img src="assets/icon.png" alt="Lastnote" />
+        </div>
+        <span class="hero-brand-name">Lastnote</span>
+      </div>
+      <p class="hero-eyebrow">Books · Films · Shows</p>
+      <h1 class="hero-h1">
+        The note you write<br/>
+        <em>before you move on.</em>
+      </h1>
+      <p class="hero-p">
+        A private archive for the moment just after you finish something — and the feeling it left behind. Before the next thing begins.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" aria-label="Download on the App Store">
+          <svg width="18" height="22" viewBox="0 0 22 26" fill="none">
+            <path d="M18.07 13.77c-.03-3.16 2.58-4.68 2.7-4.76-1.47-2.15-3.76-2.44-4.58-2.47-1.96-.2-3.82 1.15-4.82 1.15-.99 0-2.53-1.12-4.16-1.09-2.14.03-4.12 1.24-5.22 3.14-2.22 3.86-.57 9.57 1.6 12.7 1.06 1.53 2.33 3.25 3.99 3.19 1.6-.07 2.21-1.03 4.15-1.03 1.94 0 2.49 1.03 4.18.99 1.72-.03 2.82-1.56 3.87-3.1a13.6 13.6 0 0 0 1.76-3.58c-.04-.02-3.44-1.32-3.47-5.14ZM14.93 4.4C15.8 3.34 16.39 1.87 16.22.38c-1.28.06-2.83.86-3.74 1.9-.82.93-1.54 2.43-1.35 3.86 1.43.11 2.89-.73 3.8-1.74Z" fill="currentColor"/>
+          </svg>
+          Download for iOS
+        </a>
+        <span class="btn-ghost">Coming soon to Android</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="live-card-behind"></div>
+      <div class="live-card" id="liveCard">
+        <div class="card-type">Film</div>
+        <div class="card-body">
+          <div class="card-cover">
+            <div class="cover-art"></div>
+          </div>
+          <div class="card-meta">
+            <div class="card-title">Dune</div>
+            <div class="card-date">June 4, 2024</div>
+            <div class="card-reflection-label">Your reflection</div>
+            <div class="card-reflection" id="typedText"></div>
+          </div>
+        </div>
+        <div class="card-moods" id="cardMoods">
+          <span class="mood-tag">visually extraordinary</span>
+          <span class="mood-tag">slow burn</span>
+          <span class="mood-tag">immersive</span>
+        </div>
+        <div class="card-fav" id="cardFav">♥</div>
+      </div>
+
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        scroll
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Pull quote ── -->
+  <section>
+    <div class="pull-quote">
+      <p class="pq-label reveal">The idea</p>
+      <h2 class="pq-text reveal reveal-delay-1">
+        That moment just before<br/>
+        you close the book —<br/>
+        <em>Lastnote is built for that.</em>
+      </h2>
+      <p class="pq-body reveal reveal-delay-2">
+        You've just finished something. A novel that took three weeks. A film that caught you off guard. A show you watched in a single weekend. Before you move on — before the feeling fades — there's a brief window where it's all still there. Write it down. A year from now, you'll be glad you did.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Dark band: timeline ── -->
+  <section class="dark-band">
+    <div class="dark-inner">
+      <p class="dark-eyebrow reveal">Your archive, over time</p>
+
+      <div class="timeline-layout">
+      <div class="timeline-watch">
+        <img src="assets/illustrations/pocket-watch.png" alt="" />
+      </div>
+      <div class="timeline-visual">
+
+        <div class="tl-year">
+          <div class="tl-year-label">2026</div>
+          <div class="tl-spine"></div>
+          <div class="tl-entries">
+            <div class="tl-entry" data-delay="0">
+              <div class="tl-cover book"></div>
+              <div class="tl-info">
+                <div class="tl-type book">Book</div>
+                <div class="tl-title">The Bell Jar</div>
+                <div class="tl-note">Heart touching and relatable. A book for every girl growing up.</div>
+              </div>
+            </div>
+            <div class="tl-entry" data-delay="100">
+              <div class="tl-cover show"></div>
+              <div class="tl-info">
+                <div class="tl-type show">Show</div>
+                <div class="tl-title">The Bear</div>
+                <div class="tl-note">The chaos and love and grief of kitchens mapped onto family dynamics.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-year">
+          <div class="tl-year-label">2025</div>
+          <div class="tl-spine"></div>
+          <div class="tl-entries">
+            <div class="tl-entry" data-delay="200">
+              <div class="tl-cover book"></div>
+              <div class="tl-info">
+                <div class="tl-type book">Book</div>
+                <div class="tl-title">Pachinko</div>
+                <div class="tl-note">A sweeping saga that wrecked me in the best way.</div>
+              </div>
+            </div>
+            <div class="tl-entry" data-delay="300">
+              <div class="tl-cover film"></div>
+              <div class="tl-info">
+                <div class="tl-type film">Film</div>
+                <div class="tl-title">Dune</div>
+                <div class="tl-note">Villeneuve turns world-building into something almost spiritual.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-year">
+          <div class="tl-year-label">2024</div>
+          <div class="tl-spine" style="background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);"></div>
+          <div class="tl-entries">
+            <div class="tl-entry" data-delay="400">
+              <div class="tl-cover book"></div>
+              <div class="tl-info">
+                <div class="tl-type book">Book</div>
+                <div class="tl-title">Normal People</div>
+                <div class="tl-note">The way Rooney captures the feeling of being fully known by someone.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+
+      <div class="dark-cta-row reveal">
+        <h2 class="dark-headline">
+          Scroll back through<br/>
+          <em>years of what moved you.</em>
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ── -->
+  <section class="features-strip" id="features">
+    <div class="features-header">
+      <h2 class="features-title reveal">
+        Built for the<br/>
+        <em>long archive.</em>
+      </h2>
+      <p class="features-desc reveal reveal-delay-1">
+        Not for tracking. Not for stats. For the quiet accumulation of what you've felt — and the occasional, unhurried look back.
+      </p>
+    </div>
+
+    <div class="features-grid reveal reveal-delay-2">
+      <div class="feature-cell">
+        <div class="feature-num">01</div>
+        <div class="feature-name">One archive, everything</div>
+        <p class="feature-desc">Books, films, and shows in one place. Because the feeling a great novel leaves isn't so different from what a great film does.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-num">02</div>
+        <div class="feature-name">Entirely private</div>
+        <p class="feature-desc">No followers. No likes. No feed. Your archive is not content — it's a record. Only you ever read your notes.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-num">03</div>
+        <div class="feature-name">Moods, not ratings</div>
+        <p class="feature-desc">Tag what something felt like — cozy, devastating, slow burn, eerie. How it made you feel is more honest than a number out of five.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-num">04</div>
+        <div class="feature-name">Your timeline</div>
+        <p class="feature-desc">Scroll back through years. The books that shaped a season, the film that caught you at exactly the right moment.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-num">05</div>
+        <div class="feature-name">Shareable recaps</div>
+        <p class="feature-desc">When you want to share — a beautiful card of your year, a month, a single reflection. On your terms, not by default.</p>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-num">06</div>
+        <div class="feature-name">Your wishlist</div>
+        <p class="feature-desc">Keep track of what you want to read or watch next. When you finish something, go straight to the reflection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Final CTA ── -->
+  <section class="final-cta">
+    <h2 class="final-title reveal">
+      Start with the last<br/>
+      thing you <em>finished.</em>
+    </h2>
+    <p class="final-sub reveal reveal-delay-1">The feeling is still there. Write it down before it isn't.</p>
+    <a href="#" class="store-badge reveal reveal-delay-2">
+      <svg width="18" height="22" viewBox="0 0 22 26" fill="none">
+        <path d="M18.07 13.77c-.03-3.16 2.58-4.68 2.7-4.76-1.47-2.15-3.76-2.44-4.58-2.47-1.96-.2-3.82 1.15-4.82 1.15-.99 0-2.53-1.12-4.16-1.09-2.14.03-4.12 1.24-5.22 3.14-2.22 3.86-.57 9.57 1.6 12.7 1.06 1.53 2.33 3.25 3.99 3.19 1.6-.07 2.21-1.03 4.15-1.03 1.94 0 2.49 1.03 4.18.99 1.72-.03 2.82-1.56 3.87-3.1a13.6 13.6 0 0 0 1.76-3.58c-.04-.02-3.44-1.32-3.47-5.14ZM14.93 4.4C15.8 3.34 16.39 1.87 16.22.38c-1.28.06-2.83.86-3.74 1.9-.82.93-1.54 2.43-1.35 3.86 1.43.11 2.89-.73 3.8-1.74Z" fill="#1A1714"/>
+      </svg>
+      <span class="badge-text">
+        <span class="badge-text-top">Download on the</span>
+        <span class="badge-text-main">App Store</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <span class="footer-logo">Lastnote</span>
+    <nav class="footer-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:lastnote.support@gmail.com">Support</a>
+    </nav>
+  </footer>
+
+  <script>
+    // ── Nav scroll state ──
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Typewriter on hero card ──
+    const text = "Villeneuve turns world-building into something almost spiritual. The silence between scenes.";
+    const el = document.getElementById('typedText');
+    const moods = document.getElementById('cardMoods');
+    const fav = document.getElementById('cardFav');
+    let i = 0;
+    let started = false;
+
+    function typeNext() {
+      if (i <= text.length) {
+        el.innerHTML = text.slice(0, i) + '<span class="cursor"></span>';
+        i++;
+        const delay = i < text.length ? (Math.random() * 30 + 28) : 60;
+        setTimeout(typeNext, delay);
+      } else {
+        // Remove cursor, show moods + fav
+        el.innerHTML = text;
+        setTimeout(() => {
+          moods.classList.add('visible');
+          fav.classList.add('visible');
+        }, 300);
+      }
+    }
+
+    // Start typing after a short delay
+    setTimeout(typeNext, 1200);
+
+    // ── Intersection observer for reveals ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const tlEntries = document.querySelectorAll('.tl-entry');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Timeline entries with staggered delays
+    const tlObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = parseInt(entry.target.dataset.delay || 0);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay);
+          tlObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    tlEntries.forEach(el => tlObserver.observe(el));
+  </script>
+
+</body>
+</html>
